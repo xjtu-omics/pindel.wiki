@@ -45,32 +45,37 @@ If used option 2, run pindel with the -p option followed by the name of the pind
 > ./pindel -f ref.fa -p sample2.Output4Pindel.txt -c ALL -o /path/to/store/output/of/pindel/for/sample2/
 
 The output files should then contain all detected indels and SVs relative to the reference.  
+
 There are some **required** parameters:   
--f/--fasta           the reference genome sequences in fasta format   
--p/--pindel-file     the Pindel input file (either this or a bam configuration file is required)   
--i/--config-file     the bam config file;(either this or a pindel input file is required)   
--o/--output-prefix   dir to store output files of pindel   
--c/--chromosome      which chr/fragment. Pindel will process reads for one chromosome each time. ChrName must be the same as in reference sequence and in read file. '-c ALL' will make Pindel loop over all chromosomes. We can limit process to a specific region by -c chr20:5,000,000-15,000,000 (report indels and SVs in the range [5M, 15M]) or -c chr20:10,000,000 (look for indels and SVs in the range [10M, end])   
+-f/--fastathe reference genome sequences in fasta format   
+-p/--pindel-file    the Pindel input file (either this or a bam configuration file is required)   
+-i/--config-file         the bam config file;(either this or a pindel input file is required)   
+-o/--output-prefix       dir to store output files of pindel   
+-c/--chromosome          which chr/fragment. Pindel will process reads for one chromosome each time. ChrName must be the same as in reference sequence and in read file. '-c ALL' will make Pindel loop over all chromosomes. We can limit process to a specific region by -c chr20:5,000,000-15,000,000 (report indels and SVs in the range [5M, 15M]) or -c chr20:10,000,000 (look for indels and SVs in the range [10M, end])   
+
 Parameters affecting **runtime and memory** usage:   
--T/--number_of_threads  the number of threads Pindel will use (default 1). More threads assures lower runtime, but requires multiple processors   
--w/--window_size        for saving RAM, divides the reference in bins of X million bases and analyzes the reads per bin(default 10 million). A smaller bin size will reduce memory but will increase runtime slightly.   
--x/--max_range_index     the number of searching region quadrupling of pattern growth.It will influence the maximum size of structural variations we want to detected; the higher this number,  the greater the maximum size of the reported SVs, but the computational cost and memory requirements increase, as does the rate of false positives. 1=128, 2=512, 3=2,048, 4=8,092, 5=32,368, 6=129,472, 7=517,888, 8=2,071,552, 9=8,286,208 (maximum 9, default 5)   
+-T/--number_of_threads    the number of threads Pindel will use (default 1). More threads assures lower runtime, but requires multiple processors   
+-w/--window_size          for saving RAM, divides the reference in bins of X million bases and analyzes the reads per bin(default 10 million). A smaller bin size will reduce memory but will increase runtime slightly.   
+-x/--max_range_index      the number of searching region quadrupling of pattern growth.It will influence the maximum size of structural variations we want to detected; the higher this number,  the greater the maximum size of the reported SVs, but the computational cost and memory requirements increase, as does the rate of false positives. 1=128, 2=512, 3=2,048, 4=8,092, 5=32,368, 6=129,472, 7=517,888, 8=2,071,552, 9=8,286,208 (maximum 9, default 5)   
+
 Parameters affecting **SV types and other information** are reported:   
 -r/--report_inversions             report inversions (default true)   
--t/--report_duplications            report tandem duplications (default true)   
--l/--report_long_insertions      report insertions of which the full sequence cannot be deduced because of their length (default true)   
+-t/--report_duplications           report tandem duplications (default true)   
+-l/--report_long_insertions        report insertions of which the full sequence cannot be deduced because of their length (default true)   
 -k/--report_breakpoints            report breakpoints (default true)   
--s/--report_close_mapped_reads    report reads of which only one end (the one closest to the mapped read of the paired-end read) could be mapped (default false)   
+-s/--report_close_mapped_reads     report reads of which only one end (the one closest to the mapped read of the paired-end read) could be mapped (default false)   
+
 Parameters related with **SV detected length** are reported:   
--n/--min_NT_size       only report inserted (NT) sequences in deletions greater than this size (default 50)   
+-n/--min_NT_size          only report inserted (NT) sequences in deletions greater than this size (default 50)   
 -v/--min_inversion_size   only report inversions greater than this number of bases (default 50)   
---min_svlen_detect    only report tandem duplications greater than this number of bases (default 50)    
---max_svlen_detect    only report tandem duplications smaller than this number of bases (default 100000)   
+--min_svlen_detect        only report tandem duplications greater than this number of bases (default 50)    
+--max_svlen_detect        only report tandem duplications smaller than this number of bases (default 100000)   
 There still have other parameters,please use the -h/--help command line.   
+
 # Output file introduction
 Pindel raw output include several files,_D is the deletion variants reported by Pindel,_SI is short insertion,_INV is inversion,_TD is tandem duplication,_LI is large insertion,_BP is unassigned breakpoints.
 There is a head line for each variant reported, followed by the alignment of supporting reads to the reference on the second line. The example variants are a 1671bp deletion and a 10bp insertion on chr20. 
-> ####################################################################################################
+> ####################################################################################################  
   0     D 1671  NT 0 "" ChrID 20        BP 1337143      1338815 BP_range 1337143        1338818 Supports 10     10      + 6     6       - 4     4       S1 35   SUM_MS 322      2       NumSupSamples 2 2       COLO-829 3 3 0 0        COLO-829-BL 3 3 4 4
   GTGGTTAAGCCTTGCCCTGTAGCCTAGGTAAAAATGTGCAAGGTTGTCAGGGCACCAGCATGGAGGAGTTCCCCTacaaa<1661>tcagaACAGTCTTTCCAATACCTATGTGGTCTCTGGAACAGACATTTCATCCAGTAGCCATTCC
                                   AATGTGCAAGGTTGTCAGGGCACCAGCATGGAGGAGTTCCCCT                ACAGTCTTTCCAATACCTATGTGGTCTCTGGA                                             +       1336638 37      COLO-829        @EAS188_62:3:72:801:1263/2
@@ -83,7 +88,7 @@ There is a head line for each variant reported, followed by the alignment of sup
                                                            GCATGGAGGAGTTCCCCT                ACAGTCTTTACAATACCTATGTGGTCTCTGGAACAGACATTTCATCAAGTAGCCATT                    -       1339178 25      COLO-829-BL     @HWI-EAS138_4_FC30GP8:5:33:1309:281/1
                                AAAAATGTGCAAGGTTGTCAGGGCACCAGCATGGAGGAGTTCCCCT                ACAGTCTTTCCAATACCTATGTGGTCTCT                                                +       1336657 37      COLO-829-BL     @HWI-EAS138_4_FC30GP8:2:78:1354:119/2
                                                 TCAGGTTACCAGCATGGAGGAGTTCCCCT                ACAGTCTTTCCAATTCCTATGTGGTCTCTGGAACAGACATTTCATC                               +       1336797 37      COLO-829-BL     @HWI-EAS107_8284_FC30GCE_PE:3:93:720:676/1
-> ####################################################################################################
+> ####################################################################################################  
   1      I 10    NT 10 "ACTTGTTCCC"      ChrID 20        BP 400747       400748  BP_range 400742 400749  Supports 3      2       + 0     0       - 3     2       S1 4    SUM_MS 111      2       NumSupSamples 2 2       COLO-829 0 0 2 1        COLO-829-BL 0 0 1 1
   CCTAACTAAAGCCCATAACGTTAAAGATGTTACTGAGACCCATTGCCCTTGCTCATGATGTTAAAATTTCTTCCC          AGAGCTCTACGTCTAGTGTACCTTCTTCCGAGAGCCATGGGTTATGGGAAACAACAGTTTGCATTAGGTCCCATA
                                                                    ATTTCTCCCCACTTGTTCCCAGAGCTCTACGTCTAGTGTACCTTCTTCCGAGAGCCATGGGTTATGGGAAACAAC            -       400918  37      COLO-829        @EAS192_63:1:34:1066:302/1
